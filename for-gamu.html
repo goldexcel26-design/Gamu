@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Gamu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fdf3ec;
+    --cream-dim:#f6e6d8;
+    --ink:#3a2b28;
+    --ink-soft:#8a746c;
+    --rose:#e0607a;
+    --rose-soft:#f2a0b3;
+    --rose-deep:#b8425a;
+    --green:#6b8f5e;
+    --green-soft:#8fac82;
+    --gold:#d9a35c;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--cream);color:var(--ink);
+    font-family:'Nunito',sans-serif;-webkit-font-smoothing:antialiased;
+    overflow:hidden;height:100vh;
+  }
+  ::selection{background:var(--rose);color:var(--cream);}
+
+  /* falling petals */
+  .petal-field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .petal{
+    position:absolute;top:-30px;
+    width:14px;height:14px;border-radius:60% 0 60% 0;
+    background:var(--rose-soft);opacity:0;
+    animation:fall linear infinite;
+  }
+  @keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);opacity:0;}
+    8%{opacity:0.8;}
+    92%{opacity:0.6;}
+    100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+  }
+
+  .scene{
+    position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:30px 20px;text-align:center;
+  }
+
+  .for-label{font-family:'Caveat',cursive;font-size:22px;color:var(--ink-soft);margin-bottom:2px;}
+  .name{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(36px,7vw,54px);margin-bottom:50px;color:var(--ink);}
+
+  /* the flower */
+  .flower-wrap{position:relative;width:220px;height:280px;cursor:pointer;margin-bottom:20px;}
+  .stem{
+    position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+    width:5px;height:120px;background:linear-gradient(var(--green),var(--green-soft));
+    border-radius:3px;
+  }
+  .leaf{
+    position:absolute;bottom:40px;width:34px;height:18px;background:var(--green-soft);
+    border-radius:0 100% 0 100%;
+  }
+  .leaf-left{left:calc(50% - 34px);transform:rotate(-10deg);}
+  .leaf-right{left:calc(50%);transform:rotate(10deg) scaleX(-1);}
+
+  .bloom{
+    position:absolute;bottom:112px;left:50%;transform:translateX(-50%);
+    width:110px;height:110px;
+  }
+  .petal-el{
+    position:absolute;top:50%;left:50%;width:52px;height:70px;
+    background:linear-gradient(160deg,var(--rose-soft),var(--rose));
+    border-radius:60% 60% 60% 60% / 80% 80% 20% 20%;
+    transform-origin:bottom center;
+    transition:transform 1.1s var(--ease), opacity .6s var(--ease);
+  }
+  /* closed bud state: petals stacked tight, rotated in */
+  .petal-el:nth-child(1){transform:translate(-50%,-90%) rotate(0deg) scale(0.35);}
+  .petal-el:nth-child(2){transform:translate(-50%,-90%) rotate(72deg) scale(0.35);}
+  .petal-el:nth-child(3){transform:translate(-50%,-90%) rotate(144deg) scale(0.35);}
+  .petal-el:nth-child(4){transform:translate(-50%,-90%) rotate(216deg) scale(0.35);}
+  .petal-el:nth-child(5){transform:translate(-50%,-90%) rotate(288deg) scale(0.35);}
+
+  .flower-wrap.bloomed .petal-el:nth-child(1){transform:translate(-50%,-92%) rotate(0deg) scale(1);}
+  .flower-wrap.bloomed .petal-el:nth-child(2){transform:translate(-50%,-92%) rotate(72deg) scale(1);}
+  .flower-wrap.bloomed .petal-el:nth-child(3){transform:translate(-50%,-92%) rotate(144deg) scale(1);}
+  .flower-wrap.bloomed .petal-el:nth-child(4){transform:translate(-50%,-92%) rotate(216deg) scale(1);}
+  .flower-wrap.bloomed .petal-el:nth-child(5){transform:translate(-50%,-92%) rotate(288deg) scale(1);}
+
+  .flower-center{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:26px;height:26px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold), #b8792f);
+    z-index:2;opacity:0;transition:opacity .6s var(--ease) .5s, transform .6s var(--ease) .5s;
+  }
+  .flower-wrap.bloomed .flower-center{opacity:1;transform:translate(-50%,-50%) scale(1);}
+
+  .glow-ring{
+    position:absolute;bottom:112px;left:50%;transform:translate(-50%,50%);
+    width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle, rgba(224,96,122,0.28), transparent 70%);
+    opacity:0;transition:opacity 1s var(--ease);
+  }
+  .flower-wrap.bloomed .glow-ring{opacity:1;}
+
+  .tap-hint{font-size:13px;color:var(--ink-soft);}
+  .tap-hint span{display:inline-block;animation:pulse 1.8s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:0.5;}50%{opacity:1;}}
+  .tap-hint.hidden{opacity:0;pointer-events:none;}
+
+  /* message reveal */
+  .message{
+    margin-top:20px;opacity:0;transform:translateY(14px);
+    transition:opacity .9s var(--ease) .3s, transform .9s var(--ease) .3s;
+  }
+  .message.show{opacity:1;transform:translateY(0);}
+  .love-text{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
+    font-size:clamp(30px,6vw,46px);color:var(--rose-deep);line-height:1.2;
+  }
+  .sub-text{margin-top:12px;font-family:'Caveat',cursive;font-size:22px;color:var(--ink-soft);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;}
+    .petal{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="petal-field" id="petalField"></div>
+
+<div class="scene">
+  <div class="for-label">for</div>
+  <div class="name">Gamu</div>
+
+  <div class="flower-wrap" id="flowerWrap">
+    <div class="glow-ring"></div>
+    <div class="stem"></div>
+    <div class="leaf leaf-left"></div>
+    <div class="leaf leaf-right"></div>
+    <div class="bloom">
+      <div class="petal-el"></div>
+      <div class="petal-el"></div>
+      <div class="petal-el"></div>
+      <div class="petal-el"></div>
+      <div class="petal-el"></div>
+      <div class="flower-center"></div>
+    </div>
+  </div>
+
+  <div class="tap-hint" id="tapHint"><span>tap the flower</span></div>
+
+  <div class="message" id="message">
+    <div class="love-text">I love you, Gamu.</div>
+    <div class="sub-text">— Eniola</div>
+  </div>
+</div>
+
+<script>
+  // ambient falling petals
+  const petalField = document.getElementById('petalField');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion){
+    for(let i=0;i<16;i++){
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.left = Math.random()*100+'%';
+      petal.style.animationDuration = (6+Math.random()*6)+'s';
+      petal.style.animationDelay = (Math.random()*8)+'s';
+      const size = 8 + Math.random()*8;
+      petal.style.width = size+'px';
+      petal.style.height = size+'px';
+      petalField.appendChild(petal);
+    }
+  }
+
+  // bloom interaction
+  const flowerWrap = document.getElementById('flowerWrap');
+  const tapHint = document.getElementById('tapHint');
+  const message = document.getElementById('message');
+
+  flowerWrap.addEventListener('click', ()=>{
+    if(flowerWrap.classList.contains('bloomed')) return;
+    flowerWrap.classList.add('bloomed');
+    tapHint.classList.add('hidden');
+    setTimeout(()=> message.classList.add('show'), 700);
+  });
+</script>
+</body>
+</html>
